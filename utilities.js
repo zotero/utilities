@@ -732,7 +732,7 @@ var Utilities = {
 				let document = (new JSDOM(str)).window.document;
 				return document.documentElement.textContent.replace(/ {2,}/g, " ");
 			} else {
-				if(!node) node = document.createElement("div");
+				if(!node) node = new DOMParser().parseFromString("<!DOCTYPE html><html></html>", "text/html").createElement("div");
 				node.innerHTML = str;
 				return ("textContent" in node ? node.textContent : node.innerText).replace(/ {2,}/g, " ");
 			}
